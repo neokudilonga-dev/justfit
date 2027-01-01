@@ -90,6 +90,15 @@ export default function Workout({
         <span>Score {score}</span>
       </header>
       <div className="stage">
+        <div className="media">
+          <img src={`/media/${phase?.moveId}.gif`} alt={m?.name} onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
+        </div>
+        <div className="arrowlane">
+          <div className="arrow">▲</div>
+          <div className="arrow">◀</div>
+          <div className="arrow">▼</div>
+          <div className="arrow">▶</div>
+        </div>
         <div className="timer">{remaining}</div>
         <div className="kind">{phase?.kind === "work" ? "WORK" : "REST"}</div>
         <h3>{m?.name}</h3>

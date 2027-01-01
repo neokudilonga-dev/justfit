@@ -27,7 +27,11 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: "Space
 .daycard .num { font-family: "Archivo Black"; font-size: 24px; color: var(--accent); }
 .daycard .title { font-weight: 700; }
 .daycard .meta { font-size: 11px; color: var(--muted); }
-.stage { text-align: center; padding: 24px; background: var(--panel); border-radius: 12px; }
+.media { margin-bottom: 12px; min-height: 120px; display: flex; align-items: center; justify-content: center; }
+.media img { max-height: 160px; border-radius: 8px; }
+.arrowlane { display: flex; gap: 12px; justify-content: center; margin: 12px 0; }
+.arrow { font-size: 32px; color: var(--accent2); animation: pulse 0.5s infinite alternate; }
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.2); } }
 .timer { font-family: "Archivo Black"; font-size: 96px; color: var(--accent2); }
 .kind { color: var(--accent); font-weight: 700; }
 .cues { list-style: none; padding: 0; }
