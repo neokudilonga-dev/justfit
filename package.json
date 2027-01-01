@@ -6,12 +6,15 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "gifs": "node scripts/generate-gifs.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.1",
     "@capacitor/cli": "^9.2.1",
     "@capacitor/core": "^9.2.1",
+    "canvas": "^3.2.5",
+    "gifenc": "^1.0.3",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },

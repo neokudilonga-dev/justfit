@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { move } from "../data/moves";
+import { punk } from "../audio/engine";
 import type { DayDef } from "../data/days";
 
 type Phase = { moveId: string; seconds: number; kind: "work" | "rest" };
@@ -38,6 +39,18 @@ export default function Workout({
   const [score, setScore] = useState(0);
   const [running, setRunning] = useState(true);
   const [finished, setFinished] = useState(false);
+  const [sound, setSound] = useState(false);
+
+  useEffect(() => {
+    return () => punk.stop();
+  }, []);
+
+  const toggleSound = () => {
+    const next = !sound;
+    setSound(next);
+    if (next) punk.start(day.bpm);
+    else punk.stop();
+  };
 
   useEffect(() => {
     if (!running || finished) return;
@@ -87,11 +100,14 @@ export default function Workout({
       <header className="topbar">
         <button onClick={onBack}>✕</button>
         <span>{day.title}</span>
-        <span>Score {score}</span>
+        <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
+          <span>Score {score}</span>
+          <button onClick={toggleSound}>{sound ? "🔊" : "🔇"}</button>
+        </span>
       </header>
       <div className="stage">
         <div className="media">
-          <img src={`/media/${phase?.moveId}.gif`} alt={m?.name} onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
+          <img src={`${import.meta.env.BASE_URL}media/${phase?.moveId}.gif`} alt={m?.name} onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
         </div>
         <div className="arrowlane">
           <div className="arrow">▲</div>
